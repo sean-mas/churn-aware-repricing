@@ -75,12 +75,18 @@ def visualize_and_interpret():
     plt.close(fig2)
     print("Generated outputs/figures/2_aum_over_time.png")
 
-    # 3. Revenue
+    # 3. Revenue — needs the baseline arm to express uplift against.
     rev_stats = final_df.groupby("policy")["total_6m_revenue"].agg(["mean", "std"])
-    baseline_rev = rev_stats.loc["baseline", "mean"]
-    fig3 = plot_revenue_comparison(final_df, baseline_rev, save=True)
-    plt.close(fig3)
-    print("Generated outputs/figures/3_revenue_comparison.png")
+    if "baseline" in rev_stats.index:
+        baseline_rev = rev_stats.loc["baseline", "mean"]
+        fig3 = plot_revenue_comparison(final_df, baseline_rev, save=True)
+        plt.close(fig3)
+        print("Generated outputs/figures/3_revenue_comparison.png")
+    else:
+        print(
+            "Skipping revenue comparison: no baseline arm in the data. "
+            "Re-run with '--policy all' to compare policies."
+        )
 
     # 4. OAT
     if oat_df is not None:

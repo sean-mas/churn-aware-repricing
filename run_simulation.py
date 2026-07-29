@@ -1,4 +1,6 @@
 import argparse
+import os
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -8,6 +10,15 @@ from tqdm import tqdm
 from model import RepricingModel
 
 NUM_CUSTOMERS = 3000.0  # Default number of customers in the model
+
+DATA_DIR = "outputs/data"
+FIGURE_DIR = "outputs/figures"
+
+
+def ensure_output_dirs():
+    """Creates the output directories. Safe to call on a fresh clone."""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    os.makedirs(FIGURE_DIR, exist_ok=True)
 
 def run_single_simulation(policy, gamma, alpha, seed, months=6):
     model = RepricingModel(
@@ -130,13 +141,20 @@ def run_oat_sweep(base_alpha, base_gamma=0.7):
             "mean_uplift": np.mean(uplifts)
         })
         
+    ensure_output_dirs()
     df = pd.DataFrame(results)
-    df.to_csv("outputs/data/oat_results.csv", index=False)
-    print("OAT results saved to outputs/data/oat_results.csv")
+    df.to_csv(f"{DATA_DIR}/oat_results.csv", index=False)
+    print(f"OAT results saved to {DATA_DIR}/oat_results.csv")
 
 def main():
     parser = argparse.ArgumentParser(description="Repricing Simulation Runner")
-    parser.add_argument("--policy", choices=["baseline", "hard", "phased"], default="phased")
+    parser.add_argument(
+        "--policy",
+        choices=["baseline", "hard", "phased", "all"],
+        default="all",
+        help="Policy to simulate. 'all' runs baseline, hard and phased so the "
+        "comparison plots have every arm (default).",
+    )
     parser.add_argument("--gamma", type=float, default=0.7)
     parser.add_argument("--runs", type=int, default=50)
     parser.add_argument("--seed", type=int, default=42)
@@ -159,14 +177,11 @@ def main():
     
     all_time_series = []
     all_final = []
-    
-    # We always run all 3 policies for comparison in standard run if no specific override?
-    # Prompt says: "Standard-Experimente ... Führe für Abgabe automatisch aus (wenn Script ohne args läuft): 50 Runs baseline, 50 Runs hard, 50 Runs phased"
-    # The arguments allow single run override.
-    # Let's logic: If defaults are used, run all 3. If standard execution.
-    
-    policies_to_run = ["baseline", "hard", "phased"]
-    
+
+    policies_to_run = (
+        ["baseline", "hard", "phased"] if args.policy == "all" else [args.policy]
+    )
+
     for pol in policies_to_run:
         print(f"Simulating {pol}...")
         for i in tqdm(range(args.runs)):
@@ -193,19 +208,21 @@ def main():
             })
             
     # Save results
+    ensure_output_dirs()
+
     ts_df = pd.concat(all_time_series)
-    ts_df.to_csv("outputs/data/timeseries.csv", index=False)
-    
+    ts_df.to_csv(f"{DATA_DIR}/timeseries.csv", index=False)
+
     final_df = pd.DataFrame(all_final)
-    final_df.to_csv("outputs/data/final_results.csv", index=False)
-    
-    # Simple Plot
+    final_df.to_csv(f"{DATA_DIR}/final_results.csv", index=False)
+
     plt.figure(figsize=(10, 6))
     sns.lineplot(data=ts_df, x="step", y="Cumulative Churn", hue="policy")
     plt.title("Cumulative Churn over Time")
-    plt.savefig("outputs/figures/churn_over_time.png")
-    
-    print("Simulation complete. Results and figures saved.")
+    plt.savefig(f"{FIGURE_DIR}/churn_over_time.png")
+
+    print(f"Simulation complete. Results written to {DATA_DIR}/.")
+    print("Run 'uv run visualize_results.py' to regenerate the analysis figures.")
 
 if __name__ == "__main__":
     main()

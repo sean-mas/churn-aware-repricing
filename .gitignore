@@ -9,6 +9,6 @@ wheels/
 # Virtual environments
 .venv
 
-# Output Data and Figures
-outputs/data/*.csv
-outputs/figures/*.png
+# Generated data and figures. Recreated by run_simulation.py / visualize_results.py.
+# Reviewed artefacts are committed under results/ and media/ instead.
+outputs/

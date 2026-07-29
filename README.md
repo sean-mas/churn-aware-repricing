@@ -9,13 +9,34 @@ Raising fees earns more per client but drives some of them away. The model
 quantifies that trade-off across three policies and 50 Monte Carlo replications
 each.
 
-> **Original research question** (this began as a university simulation project):
-> *„Wie beeinflusst die zeitliche Streckung und strukturelle Intensität von
-> Gebührenerhöhungen (Repricing) die kumulierte Churn-Rate und die resultierenden
-> Erträge einer Wealth Management Bank über einen sechsmonatigen
-> Simulationshorizont?"*
+> **Research question:** How does stretching fee increases over time, and varying
+> their structural intensity, affect the cumulative churn rate and the resulting
+> revenue of a wealth management bank over a six-month simulation horizon?
 
 ![Cumulative churn over the campaign](media/1_churn_over_time.png)
+
+## Where this came from
+
+The problem is not hypothetical. I built this simulation while working as AI
+Product Manager for a production AI product serving wealth management — a system
+that surfaced data-driven insights on client books, including exactly this kind
+of pricing drift. Repricing recommendations are easy to generate and hard to act
+on, because the cost of acting shows up as attrition months later and never lands
+in the same report as the upside.
+
+This model isolates that question into something self-contained and reproducible:
+a synthetic client book, three policies, and an explicit answer about the shape of
+the trade-off. **It uses no proprietary code, data, or client information from
+that product** — every parameter here is a plausible assumption, generated from
+scratch, and documented as such.
+
+It was subsequently developed further as a university simulation project, which
+is where the Monte Carlo replication and sensitivity analysis come from.
+
+> **A note on language:** this documentation is in English, but the project
+> originated in German. Some working material and the original submitted
+> research question are German, and the repository history reflects a German
+> academic context. All code, comments, configuration and output are in English.
 
 ## Headline finding
 
@@ -39,8 +60,8 @@ Read as efficiency, the case for phasing is sharper still:
 | Hard | €39.3M | €304,630 |
 | Phased | €30.2M | **€455,740** |
 
-Phasing buys **almost 50% more revenue per client sacrificed**. Where a bank sits on
-that curve is a strategic choice, not a technical one — but the curve itself is
+Phasing buys **almost 50% more revenue per client sacrificed**. Where a bank sits
+on that curve is a strategic choice, not a technical one — but the curve itself is
 the useful output, and it is monotone rather than flat, so the choice is real.
 
 ![Sensitivity analysis](media/4_oat_sensitivity.png)

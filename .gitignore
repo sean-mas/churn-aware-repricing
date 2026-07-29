@@ -9,6 +9,13 @@ wheels/
 # Virtual environments
 .venv
 
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
+
 # Generated data and figures. Recreated by run_simulation.py / visualize_results.py.
 # Reviewed artefacts are committed under results/ and media/ instead.
 outputs/

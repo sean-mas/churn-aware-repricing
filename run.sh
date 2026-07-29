@@ -1,27 +1,24 @@
 #!/bin/bash
-set -e
+# One-command setup and verification: installs uv if needed, syncs the locked
+# environment, then runs the test suite as the environment check.
+set -euo pipefail
 
-echo "Starting environment setup..."
-
-# Check if uv is installed
 if ! command -v uv &> /dev/null; then
-    echo "uv is not found. Installing uv..."
+    echo "uv not found. Installing..."
     curl -LsSf https://astral.sh/uv/install.sh | sh
-    source $HOME/.local/bin/env
+    # shellcheck source=/dev/null
+    source "$HOME/.local/bin/env"
 else
-    echo "uv is already installed."
+    echo "uv $(uv --version | awk '{print $2}') found."
 fi
 
-# Sync dependencies
-echo "Installing/Syncing dependencies..."
-uv sync
+echo "Syncing the locked environment..."
+uv sync --all-groups
 
-# Run verification
-echo "Running verification script..."
-if [ -f "verify_env.py" ]; then
-    uv run verify_env.py
-else
-    echo "verify_env.py not found, skipping verification."
-fi
+echo "Verifying the environment by running the test suite..."
+uv run pytest -q
 
-echo "Setup and verification complete! You can now run your simulations with 'uv run <script>'."
+echo
+echo "Ready. Reproduce the full experiment with:"
+echo "  uv run run_simulation.py --oat-sweep"
+echo "  uv run visualize_results.py"

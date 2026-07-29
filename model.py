@@ -103,10 +103,13 @@ class RepricingModel(Model):
             rm.customers = rm_customers
 
     def step(self):
-        if self.steps >= self.months:
+        # Mesa increments self.steps before this body runs, so the first call
+        # is month 1 and the guard must fire only once month `months` is done.
+        if self.steps > self.months:
             self.running = False
             return
-            
+
+
         # Agent activation: Random order (equivalent to RandomActivation)
         self.agents.shuffle_do("step")
         

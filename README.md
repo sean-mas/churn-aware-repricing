@@ -138,7 +138,7 @@ uv run run_simulation.py --policy phased --gamma 0.7 --runs 50 --seed 42
 | `uv run run_simulation.py --calibrate-alpha` | Bisects the churn intercept onto a 1–3% band before running |
 | `uv run visualize_results.py` | Regenerates all four figures |
 | `uv run pytest` | 37 tests |
-| `uv run jupyter lab analysis.ipynb` | Interactive walkthrough |
+| `uv run --with jupyterlab jupyter lab analysis.ipynb` | Interactive walkthrough |
 
 Every default lives in [`config.yaml`](config.yaml) and every one of them can be
 overridden by a flag (`uv run run_simulation.py --help`). Structural modelling

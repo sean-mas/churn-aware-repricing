@@ -18,7 +18,7 @@ each.
 ## Where this came from
 
 The problem is not hypothetical. I built this simulation while working as AI
-Product Manager for a production AI product serving wealth management — a system
+Product Manager for a production AI product serving wealth management, a system
 that surfaced data-driven insights on client books, including exactly this kind
 of pricing drift. Repricing recommendations are easy to generate and hard to act
 on, because the cost of acting shows up as attrition months later and never lands
@@ -27,7 +27,7 @@ in the same report as the upside.
 This model isolates that question into something self-contained and reproducible:
 a synthetic client book, three policies, and an explicit answer about the shape of
 the trade-off. **It uses no proprietary code, data, or client information from
-that product** — every parameter here is a plausible assumption, generated from
+that product**. Every parameter here is a plausible assumption, generated from
 scratch, and documented as such.
 
 It was subsequently developed further as a university simulation project, which
@@ -46,7 +46,7 @@ managers:
 
 | Policy | Description | Clients lost | Churn rate | 6-month revenue | Uplift |
 |---|---|---:|---:|---:|---:|
-| **Baseline** | No intervention; legacy prices stand | 0 | 0.00% | €359.8M | — |
+| **Baseline** | No intervention; legacy prices stand | 0 | 0.00% | €359.8M | n/a |
 | **Hard** | Close the whole gap to target at once | 129.0 | 4.30% | €399.1M | **+10.92%** |
 | **Phased** | Close 70% of the gap per repricing event | 66.3 | 2.21% | €390.0M | **+8.40%** |
 
@@ -61,7 +61,7 @@ Read as efficiency, the case for phasing is sharper still:
 | Phased | €30.2M | **€455,740** |
 
 Phasing buys **almost 50% more revenue per client sacrificed**. Where a bank sits
-on that curve is a strategic choice, not a technical one — but the curve itself is
+on that curve is a strategic choice, not a technical one, but the curve itself is
 the useful output, and it is monotone rather than flat, so the choice is real.
 
 ![Sensitivity analysis](media/4_oat_sensitivity.png)
@@ -84,13 +84,13 @@ generic, so the model multiplies it by two client-specific terms:
 
 $$P(\text{churn}_i) = p_0 \cdot S_i \cdot (1 - R_i^2)$$
 
-- $S_i$ — **price sensitivity**. Two clients facing the same increase respond
+- $S_i$ is **price sensitivity**. Two clients facing the same increase respond
   differently depending on their own means and price awareness.
-- $(1 - R_i^2)$ — **relationship strength**, as a quadratic mitigator. Years of
-  trust in an adviser absorb a lot of pricing annoyance. Squaring it weights
-  strong relationships disproportionately: at $R_i = 0.9$ the churn probability
-  collapses to 19% of its baseline, which reflects that clients forgive their
-  relationship manager rather than reacting to a rate card.
+- $(1 - R_i^2)$ is **relationship strength**, applied as a quadratic mitigator.
+  Years of trust in an adviser absorb a lot of pricing annoyance. Squaring it
+  weights strong relationships disproportionately: at $R_i = 0.9$ the churn
+  probability collapses to 19% of its baseline, which reflects that clients
+  forgive their relationship manager rather than reacting to a rate card.
 
 Increases below 15 bps are damped to 30%, on the reasoning that a small
 adjustment reads as administrative rather than as a price shock.
@@ -100,7 +100,7 @@ adjustment reads as administrative rather than as a price shock.
 - **100 relationship managers**, 30 clients each. Each RM can reprice **5 clients
   per month**, which is the campaign's binding throughput constraint.
 - Each RM has their **own historical discounting style**, so underpricing is
-  clustered by portfolio rather than spread evenly across the book — this is what
+  clustered by portfolio rather than spread evenly across the book. This is what
   makes the agent-based framing earn its keep over a closed-form model.
 - RMs work **worst-first**, targeting their most underpriced clients, and leave
   clients within 5 bps of target alone.
@@ -136,7 +136,7 @@ pip install "mesa>=3.4,<4" pandas numpy matplotlib seaborn pyyaml tqdm pytest
 
 ## Running it
 
-Reproduce everything in this README — about 20 seconds:
+Reproduce everything in this README, about 20 seconds of compute:
 
 ```bash
 uv run run_simulation.py --oat-sweep
@@ -163,8 +163,8 @@ uv run run_simulation.py --policy phased --gamma 0.7 --runs 50 --seed 42
 
 Every default lives in [`config.yaml`](config.yaml) and every one of them can be
 overridden by a flag (`uv run run_simulation.py --help`). Structural modelling
-assumptions that are not meant to be swept — the fee schedule and the client
-attribute distributions — are named constants in `utils.py` and `model.py`.
+assumptions that are not meant to be swept, namely the fee schedule and the
+client attribute distributions, are named constants in `utils.py` and `model.py`.
 
 ## Reproducibility
 

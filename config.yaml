@@ -1,0 +1,22 @@
+# Simulation Configuration File
+# Equivalent to config.yaml but implemented via defaults in run_simulation.py and this reference mapping
+# You can override these via the provided CLI flags in run_simulation.py
+
+agents:
+  num_customers: 3000
+  num_rms: 100
+
+policy_defaults:
+  hard:
+    gamma: 1.0
+  phased:
+    gamma: 0.7
+
+churn_model:
+  alpha_base: -5.0
+  beta_sensitivity: 0.1
+
+simulation:
+  standard_seed: 42
+  default_runs_monte_carlo: 50
+  ticks_months: 6

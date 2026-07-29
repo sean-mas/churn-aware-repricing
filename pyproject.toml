@@ -1,21 +1,31 @@
 [project]
-name = "simulation-project"
-version = "0.1.0"
-description = "Add your description here"
+name = "repricing-simulation"
+version = "1.0.0"
+description = "Agent-based simulation of a fee-repricing campaign in a wealth management bank, trading revenue uplift against client churn."
 readme = "README.md"
-requires-python = ">=3.14"
+# Mesa 3.4+ requires 3.12, which sets the floor here.
+requires-python = ">=3.12"
 dependencies = [
-    "matplotlib>=3.10.8",
-    "mesa>=3.4.2",
-    "numpy>=2.4.1",
-    "pandas>=3.0.0",
-    "pyyaml>=6.0.3",
-    "seaborn>=0.13.2",
-    "sympy>=1.14.0",
-    "tqdm>=4.67.1",
+    "matplotlib>=3.8",
+    "mesa>=3.4,<4",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyyaml>=6.0",
+    "seaborn>=0.13",
+    "tqdm>=4.66",
 ]
 
 [dependency-groups]
 dev = [
-    "ruff>=0.15.4",
+    "pytest>=8.0",
+    "ruff>=0.15",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The model lives at the repository root rather than in a package, so put the
+# root on sys.path for the test imports.
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"

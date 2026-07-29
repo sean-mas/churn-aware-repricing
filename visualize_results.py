@@ -16,6 +16,10 @@ FIGURE_DIR = "outputs/figures"
 CHURN_COLOUR = "#c0392b"
 UPLIFT_COLOUR = "#1e8449"
 
+# Seaborn's confidence bands are bootstrapped, so without a fixed seed the same
+# data renders slightly different figures each time.
+BOOTSTRAP_SEED = 0
+
 
 def _save(fig, filename):
     os.makedirs(FIGURE_DIR, exist_ok=True)
@@ -45,7 +49,14 @@ def policy_summary(final_df, num_customers=3000):
 
 def plot_churn_over_time(ts_df, save=False):
     fig, ax = plt.subplots(figsize=(10, 6))
-    sns.lineplot(data=ts_df, x="step", y="Cumulative Churn", hue="policy", ax=ax)
+    sns.lineplot(
+        data=ts_df,
+        x="step",
+        y="Cumulative Churn",
+        hue="policy",
+        ax=ax,
+        seed=BOOTSTRAP_SEED,
+    )
     ax.set_title("Cumulative churn over the campaign (mean of 50 runs, 95% CI)")
     ax.set_ylabel("Clients lost (count)")
     ax.set_xlabel("Month")
@@ -56,7 +67,14 @@ def plot_churn_over_time(ts_df, save=False):
 
 def plot_aum_over_time(ts_df, save=False):
     fig, ax = plt.subplots(figsize=(10, 6))
-    sns.lineplot(data=ts_df, x="step", y="Total AUM", hue="policy", ax=ax)
+    sns.lineplot(
+        data=ts_df,
+        x="step",
+        y="Total AUM",
+        hue="policy",
+        ax=ax,
+        seed=BOOTSTRAP_SEED,
+    )
     ax.set_title("Assets under management retained")
     ax.set_ylabel("AUM (EUR million)")
     ax.set_xlabel("Month")
@@ -67,7 +85,14 @@ def plot_aum_over_time(ts_df, save=False):
 
 def plot_revenue_comparison(final_df, baseline_rev, save=False):
     fig, ax = plt.subplots(figsize=(8, 5))
-    sns.barplot(data=final_df, x="policy", y="total_6m_revenue", ax=ax, errorbar="sd")
+    sns.barplot(
+        data=final_df,
+        x="policy",
+        y="total_6m_revenue",
+        ax=ax,
+        errorbar="sd",
+        seed=BOOTSTRAP_SEED,
+    )
     ax.axhline(baseline_rev, color=CHURN_COLOUR, linestyle="--", label="Baseline mean")
     ax.set_title("Six-month fee revenue by policy (error bars: 1 SD)")
     ax.set_ylabel("Revenue (EUR)")

@@ -7,25 +7,25 @@ Run with --help for the full list.
 import argparse
 import os
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
 from tqdm import tqdm
 
 from config import Config, load_config
 from model import RepricingModel
 
 DATA_DIR = "outputs/data"
-FIGURE_DIR = "outputs/figures"
 
 ALL_POLICIES = ["baseline", "hard", "phased"]
 
 
 def ensure_output_dirs():
-    """Creates the output directories. Safe to call on a fresh clone."""
+    """Creates the output directory. Safe to call on a fresh clone.
+
+    Figures are the responsibility of visualize_results.py, which creates its
+    own output directory.
+    """
     os.makedirs(DATA_DIR, exist_ok=True)
-    os.makedirs(FIGURE_DIR, exist_ok=True)
 
 
 def run_single_simulation(cfg: Config, policy: str, seed: int):
@@ -179,12 +179,6 @@ def run_experiment(cfg: Config, policies):
 
     final_df = pd.DataFrame(all_final)
     final_df.to_csv(f"{DATA_DIR}/final_results.csv", index=False)
-
-    plt.figure(figsize=(10, 6))
-    sns.lineplot(data=ts_df, x="step", y="Cumulative Churn", hue="policy")
-    plt.title("Cumulative Churn over Time")
-    plt.savefig(f"{FIGURE_DIR}/churn_over_time.png")
-    plt.close()
 
     print(f"Simulation complete. Results written to {DATA_DIR}/.")
     print("Run 'uv run visualize_results.py' to regenerate the analysis figures.")

@@ -9,6 +9,7 @@ dependencies = [
     "mesa>=3.4.2",
     "numpy>=2.4.1",
     "pandas>=3.0.0",
+    "pyyaml>=6.0.3",
     "seaborn>=0.13.2",
     "sympy>=1.14.0",
     "tqdm>=4.67.1",

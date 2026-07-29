@@ -1,22 +1,33 @@
-# Simulation Configuration File
-# Equivalent to config.yaml but implemented via defaults in run_simulation.py and this reference mapping
-# You can override these via the provided CLI flags in run_simulation.py
+# Default parameters for the repricing simulation.
+#
+# Every value here is read by config.py and can be overridden per run with the
+# matching CLI flag on run_simulation.py (see --help). Structural modelling
+# assumptions that are not meant to be swept -- the fee schedule and the client
+# attribute distributions -- live as named constants in utils.py and model.py.
 
-agents:
-  num_customers: 3000
+population:
   num_rms: 100
-
-policy_defaults:
-  hard:
-    gamma: 1.0
-  phased:
-    gamma: 0.7
+  customers_per_rm: 30
+  # How many clients one relationship manager can reprice per month. This is
+  # the campaign's throughput constraint.
+  repricing_capacity_per_month: 5
 
 churn_model:
-  alpha_base: -5.0
-  beta_sensitivity: 0.1
+  # Logit intercept. At -4.0 a hard repricing campaign loses roughly 4% of the
+  # book over six months. Run with --calibrate-alpha to bisect this onto a
+  # 1-3% band instead; that lands near -6.3 and is a deliberately more
+  # conservative churn assumption.
+  alpha: -4.0
+  # Logit slope on the fee increase, per basis point.
+  beta: 0.1
 
-simulation:
-  standard_seed: 42
-  default_runs_monte_carlo: 50
-  ticks_months: 6
+policies:
+  # Clients priced at least this far below target are repricing candidates.
+  underpricing_threshold_bps: 5.0
+  # Share of the fee gap the phased policy closes per repricing event.
+  phased_gamma: 0.7
+
+experiment:
+  months: 6
+  runs: 50
+  seed: 42

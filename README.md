@@ -17,8 +17,8 @@ each.
 
 ## Where this came from
 
-The problem is not hypothetical. I built this simulation while working as AI
-Product Manager for a production AI product serving wealth management, a system
+The problem is not hypothetical. I built this simulation while working as Associate Team Lead
+(AI Product Manager) on a production AI product serving wealth management, a system
 that surfaced data-driven insights on client books, including exactly this kind
 of pricing drift. Repricing recommendations are easy to generate and hard to act
 on, because the cost of acting shows up as attrition months later and never lands
